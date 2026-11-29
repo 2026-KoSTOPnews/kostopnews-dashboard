@@ -1,46 +1,6 @@
-## 📄 License
-
-### Font
-
-This project uses **Sandoll SamLip Hobang Font**, provided by Samlip Co., Ltd.
-
-- Font: Sandoll SamLip Hobang
-- Copyright: Samlip Co., Ltd.
-- License: Refer to the license file in `dashboard/LICENSES/`
-- Source: [Sandoll SamLip Hobang Font](https://spcsamlip.co.kr/brand/bakery/hopang/typography)
-
-The font is redistributed in accordance with its license terms.
-
-<br/>
-
----
 # 📰 KoSTOPnews Dashboard
 
 기업별 뉴스 데이터를 조회하고 AI 기반 감성 분석 및 키워드 분석 결과를 시각화하는 대시보드입니다.
-
-Streamlit을 활용해 기업과 날짜별 뉴스 분석 결과를 확인할 수 있으며, FastAPI 서버와 연동하여 데이터를 조회합니다.
-
----
-
-## 🏗️ Architecture
-
-- **Streamlit**: API를 활용한 분석 결과 시각화
-- **FastAPI**: API 엔드포인트 및 비즈니스 로직 처리
-- **PostgreSQL (Supabase)**: 뉴스 원본 및 AI 분석 결과 저장
-
-<br/>
-
-#### 1차 Architecture - AWS 기반 서비스 구축
-<div align="center">
-  <img src="https://github.com/2026-KoSTOPnews/.github/blob/main/profile/assets/architecture.png" alt="KoSTOPnews Architecture" width="700">
-</div>
-
-<br/>
-
-#### 2차 Architecture - 배포 환경 개선 및 비용 최적화
-<div align="center">
-  <img src="https://github.com/2026-KoSTOPnews/.github/blob/main/profile/assets/architecture2.png" alt="KoSTOPnews Architecture2" width="700">
-</div>
 
 ---
 
@@ -52,8 +12,6 @@ Streamlit을 활용해 기업과 날짜별 뉴스 분석 결과를 확인할 수
 | Data Visualization | Plotly, WordCloud, Matplotlib |
 | HTTP Client | Requests |
 | Data Processing | Pandas |
-| Backend | FastAPI |
-| Database | PostgreSQL (Supabase) |
 | Deployment | Streamlit Community Cloud |
 
 ---
@@ -76,10 +34,23 @@ Streamlit을 활용해 기업과 날짜별 뉴스 분석 결과를 확인할 수
 ### 4. 워드 클라우드
 - 뉴스 데이터를 기반으로 주요 단어 시각화
 - 단어의 등장 빈도를 시각적으로 확인
+- 일간·주간·월간 키워드 분석 결과 제공
 
 ### 5. 뉴스 조회
 - 선택한 기업과 날짜에 해당하는 뉴스 기사 조회
 - 페이지 단위로 뉴스 목록 확인
+- 원문 기사 링크 제공
+
+### 6. 주가 및 감성 분석 그래프
+- 기업별 주가와 뉴스 감성 점수 추이 비교
+- 감성 점수와 이후 주가 등락률 간의 시차 분석 (D+1, D+2, D+3)
+- 3거래일 이동평균 감성 점수와 주가 비교
+- 조회 기간 선택을 통한 분석 데이터 확인
+
+### 7. 대시보드 성능 최적화
+- 분석 메뉴를 통한 화면 전환
+- 선택한 분석 영역만 실행하도록 구성
+- 비활성 분석 영역의 불필요한 API 호출 방지
 
 ---
 
@@ -94,6 +65,9 @@ kostopnews-dashboard/
 │   │   ├── analysis_section.py
 │   │   ├── company_selector.py
 │   │   ├── date_selector.py
+│   │   ├── daily_insight.py
+│   │   ├── graph.py
+│   │   ├── graph_section.py
 │   │   ├── keywords.py
 │   │   ├── news.py
 │   │   ├── news_section.py
@@ -103,7 +77,9 @@ kostopnews-dashboard/
 │   ├── fonts/
 │   │   └── SDSamliphopangcheTTFBasic.ttf
 │   └── LICENSES/
+│       └── SANDOLL_FONT_LICENSE
 ├── requirements.txt
+├── LICENSE
 ├── README.md
 └── .gitignore
 ```
