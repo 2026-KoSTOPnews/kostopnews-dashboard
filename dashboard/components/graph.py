@@ -39,6 +39,7 @@ def render_price_sentiment_chart(data: list[dict]):
           → 뉴스 감성과 주가 흐름이 일치하지 않는 상황
 
         ※ 뉴스 감성 점수가 없는 날짜는 그래프에 연결되지 않습니다.
+        
         ※ 두 지표의 변화 추이를 비교하는 것으로, 감성 점수가 주가 변동의 원인임을 의미하지는 않습니다.
         """)
 
@@ -107,7 +108,7 @@ def render_lagged_returns_chart(data: list[dict]):
 
         **그래프 구성**
         - **X축:** 당일(D)의 뉴스 감성 점수
-        - **Y축:** 이후 1~3거래일(D+1~D+3)의 주가 등락률
+        - **Y축:** 이후 1\~3거래일(D+1\~D+3)의 주가 등락률
         - **점 하나:** 특정 날짜의 감성 점수와 이후 주가 등락률
         - **추세선:** 전체 데이터의 전반적인 변화 방향
         - **상관계수(r):** 두 변수 사이의 선형적인 관계와 강도
@@ -199,8 +200,8 @@ def render_lagged_returns_chart(data: list[dict]):
                     mode="lines",
                     line=dict(
                         color=color,
-                        width=2,
-                        dash="dash",
+                        width=3,
+                        dash="solid",
                     ),
                     hoverinfo="skip",
                 )
@@ -262,6 +263,7 @@ def render_moving_average_chart(data: list[dict]):
           → 뉴스 감성 흐름과 주가 흐름이 일치하지 않는 상황
 
         ※ 최근 3거래일 중 감성 데이터가 누락된 날짜가 있으면 이동평균을 계산하지 않습니다.
+        
         ※ 이동평균은 단기적인 감성 변동을 완화하여 전반적인 흐름을 확인하기 위한 지표이며, 주가 변동의 원인을 의미하지는 않습니다.
         """)
 
