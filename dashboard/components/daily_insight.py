@@ -6,7 +6,7 @@ def render_daily_insight(
     company,
     get_company_daily_insight,
 ):
-    st.subheader("📈 AI 종합 분석")
+    st.subheader("AI 종합 분석")
 
     try:
         result = get_company_daily_insight(

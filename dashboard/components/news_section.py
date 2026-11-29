@@ -8,10 +8,10 @@ def render_news_section(
     st.html(
         """
         <div style="
-            font-size: 1.5rem;
+            font-size: 1.8rem;
             font-weight: 700;
             line-height: 1.3;
-            margin-bottom: 1rem;
+            margin-top: 0.5rem;
         ">
             뉴스
         </div>
