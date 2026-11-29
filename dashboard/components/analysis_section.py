@@ -59,13 +59,13 @@ def render_sentiment_section(
 
         with col1:
             render_keywords_chart(
-                "일간 주요 키워드",
+                "일간 주요 키워드 변화량",
                 keywords["daily"]["keywords"],
             )
 
         with col2:
             render_wordcloud_section(
-                "일간 키워드 시각화",
+                "일간 주요 토픽 시각화",
                 company,
                 selected_date,
                 "daily",
@@ -88,13 +88,13 @@ def render_sentiment_section(
 
         with col1:
             render_keywords_chart(
-                "주간 주요 키워드",
+                "주간 주요 키워드 변화량",
                 keywords["weekly"]["keywords"],
             )
 
         with col2:
             render_wordcloud_section(
-                "주간 키워드 시각화",
+                "주간 주요 토픽 시각화",
                 company,
                 selected_date,
                 "weekly",
@@ -117,13 +117,13 @@ def render_sentiment_section(
 
         with col1:
             render_keywords_chart(
-                "월간 주요 키워드",
+                "월간 주요 키워드 변화량",
                 keywords["monthly"]["keywords"],
             )
 
         with col2:
             render_wordcloud_section(
-                "월간 키워드 시각화",
+                "월간 주요 토픽 시각화",
                 company,
                 selected_date,
                 "monthly",

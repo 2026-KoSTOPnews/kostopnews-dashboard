@@ -13,7 +13,7 @@ FONT_PATH = (
 
 def render_word_cloud(words: list[dict]):
     if not words:
-        st.info("조회된 키워드가 없습니다.")
+        st.info("키워드 데이터가 없습니다.")
         return
 
     word_frequencies = {
@@ -23,7 +23,7 @@ def render_word_cloud(words: list[dict]):
     }
 
     if not word_frequencies:
-        st.info("시각화할 키워드가 없습니다.")
+        st.info("키워드 데이터가 없습니다.")
         return
 
     wordcloud = WordCloud(

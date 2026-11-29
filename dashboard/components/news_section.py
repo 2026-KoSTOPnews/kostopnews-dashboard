@@ -1,5 +1,3 @@
-from datetime import date
-
 import streamlit as st
 
 def render_news_section(
