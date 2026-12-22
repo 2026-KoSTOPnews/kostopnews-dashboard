@@ -1,4 +1,5 @@
-from datetime import date
+from datetime import datetime
+from zoneinfo import ZoneInfo
 
 import streamlit as st
 
@@ -17,7 +18,7 @@ def render_date_selector():
     )
 
     if "selected_date" not in st.session_state:
-        st.session_state.selected_date = date.today()
+        st.session_state.selected_date = datetime.now(ZoneInfo("Asia/Seoul")).date()
 
     return st.date_input(
         " ",

@@ -1,19 +1,20 @@
-from datetime import date, timedelta
+from datetime import datetime, timedelta
+from zoneinfo import ZoneInfo
 
 import streamlit as st
 
 from components.graph import render_price_sentiment_chart, render_lagged_returns_chart, render_moving_average_chart
 
-def render_graph_section(company, get_company_graph):
+def render_graph_section(company, get_company_graph, selected_date):
     st.subheader("주가 및 감성 추이 분석")
 
-    today = date.today()
+    today = datetime.now(ZoneInfo("Asia/Seoul")).date()
 
     date_range = st.date_input(
         "그래프 조회 기간",
         value=(
-            today - timedelta(days=30),
-            today,
+            selected_date - timedelta(days=30),
+            selected_date,
         ),
         max_value=today,
         key="graph_date_range",
