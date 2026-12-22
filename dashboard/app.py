@@ -72,6 +72,7 @@ if selected_tab == "📈 주가·감성 분석":
     render_graph_section(
         company,
         get_company_graph,
+        selected_date,
     )
 
 elif selected_tab == "🤖 AI 종합 분석":
