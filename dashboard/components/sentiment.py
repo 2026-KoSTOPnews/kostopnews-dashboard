@@ -145,4 +145,5 @@ def render_sentiment_chart(title: str, data: list[dict]):
         config={
             "displayModeBar": False,
         },
+        key=f"sentiment_chart_{title}",
     )
