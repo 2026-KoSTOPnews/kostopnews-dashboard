@@ -92,7 +92,7 @@ def render_keywords_chart(title: str, keywords: list[dict]):
 
     fig.update_layout(
         barmode="stack",
-        height=500,
+        height=600,
 
         xaxis=dict(
             title="횟수",
@@ -103,16 +103,17 @@ def render_keywords_chart(title: str, keywords: list[dict]):
             title="키워드",
             autorange="array",
             tickfont=dict(
-                size=16,
-                color="#374151",
+                size=20,
+                color="#111827",
+                family="Arial Black",
             ),
         ),
 
         margin=dict(
-            l=60,
-            r=60,
+            l=40,
+            r=40,
             t=20,
-            b=50,
+            b=30,
         ),
     )
 
