@@ -101,7 +101,6 @@ def render_keywords_chart(title: str, keywords: list[dict]):
 
         yaxis=dict(
             title="키워드",
-            autorange="array",
             tickfont=dict(
                 size=20,
                 color="#111827",
