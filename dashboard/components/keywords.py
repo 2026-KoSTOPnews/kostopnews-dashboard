@@ -123,4 +123,5 @@ def render_keywords_chart(title: str, keywords: list[dict]):
         config={
             "displayModeBar": False,
         },
+        key=f"keywords_chart_{title}",
     )
