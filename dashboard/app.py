@@ -56,7 +56,7 @@ selected_tab = st.segmented_control(
     "분석 메뉴",
     options=[
         "📋 뉴스",
-        "📰 기사 분석",
+        "📰 뉴스 분석",
         "📈 주가·감성 분석",
         "🤖 AI 종합 분석",
     ],
@@ -82,7 +82,7 @@ elif selected_tab == "🤖 AI 종합 분석":
         get_company_daily_insight,
     )
 
-elif selected_tab == "📰 기사 분석":
+elif selected_tab == "📰 뉴스 분석":
     render_sentiment_section(
         selected_date,
         company,
