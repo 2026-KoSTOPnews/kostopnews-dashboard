@@ -50,7 +50,7 @@ def render_keywords_chart(title: str, keywords: list[dict]):
             y=[keyword["keyword"] for keyword in keywords],
             orientation="h",
             marker=dict(
-                color="#F5F5F5",
+                color="#E5E7EB",
             ),
             hoverinfo="skip",
         )
@@ -63,7 +63,7 @@ def render_keywords_chart(title: str, keywords: list[dict]):
             y=[keyword["keyword"] for keyword in keywords],
             orientation="h",
             marker=dict(
-                color="#E8F5E9",
+                color="#C8E6C9",
             ),
             hoverinfo="skip",
         )
@@ -92,6 +92,7 @@ def render_keywords_chart(title: str, keywords: list[dict]):
 
     fig.update_layout(
         barmode="stack",
+        height=500,
 
         xaxis=dict(
             title="횟수",
@@ -100,7 +101,7 @@ def render_keywords_chart(title: str, keywords: list[dict]):
 
         yaxis=dict(
             title="키워드",
-            autorange="reversed",
+            autorange="array",
             tickfont=dict(
                 size=16,
                 color="#374151",
